@@ -31,12 +31,23 @@ def test_random_picker2():
 @pytest.mark.skip(reason="These Fail in the code as written")
 def test_random_picker_failing():
 
-    with pytest.raises(Exception):
-        # This is nonsense, so might want to raise some kind of exception?
+    # The library fuction random.randint() will throw a ValueError 
+    # in this case but we are checking for a TypeError so the test will fail.
+    # If you have a good reason to change the type of exception,
+    # or change the error message, you can achieve that by 
+    # catching the exception in your code an throwing your own.
+    with pytest.raises(TypeError):
+        # This is nonsense, so should throw an exception.
         a = random_pick(-1)
 
-    with pytest.raises(Exception):
-        # Ditto - it's an index so ought to reject non-integer
+    # Whether this passes depends on your Python version.
+    # from 3.12 onwards this will pass, but earlier
+    # versions throw a different exception.
+    # Generally, testing library code is up to the library,
+    # but it may make sense to check some things if you rely
+    # on the library to behave in a specific way.
+    with pytest.raises(TypeError):
+        # It's an index so ought to reject non-integer
         a = random_pick(3.5)
 
 #-----------Testing generate_door_layout -------------------

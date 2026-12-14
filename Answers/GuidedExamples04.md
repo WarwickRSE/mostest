@@ -8,7 +8,7 @@ The obvious test here is to generate a list of numbers and compare against the i
 
 We can start by using a known answer - for instance the number 1, repeated. `[1.0]*100 -> 100`
 
-We can explore edge cases - `[0.0]*100 ->100` or `[]->0.0`
+We can explore edge cases - `[0.0]*100 ->0.0` or `[]->0.0`
 
 We should check negative numbers work `[0.1, -0.1]*10 -> 0.0`
 
